@@ -1,0 +1,148 @@
+
+/* Reset default browser styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at bottom,
+        #202354,
+        #050611 80%
+    );
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Main content */
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 45px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #9370db;
+}
+
+p {
+    margin-top: 15px;
+    color: #bcb9e2;
+    font-size: 18px;
+}
+
+/* Planet image */
+.planet img {
+    width: 200px;
+    max-width: 70vw;
+    margin: 60px 0;
+    filter: drop-shadow(0 0 25px #9370db);
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+/* Bottom heading */
+h2 {
+    font-size: 14px;
+    letter-spacing: 5px;
+    color: #bcb9e2;
+}
+
+/* Stars */
+.stars span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+.stars span:nth-child(1) {
+    top: 10%;
+    left: 15%;
+}
+
+.stars span:nth-child(2) {
+    top: 20%;
+    left: 80%;
+    animation-delay: 0.5s;
+}
+
+.stars span:nth-child(3) {
+    top: 75%;
+    left: 20%;
+    animation-delay: 1s;
+}
+
+.stars span:nth-child(4) {
+    top: 65%;
+    left: 85%;
+    animation-delay: 1.5s;
+}
+
+.stars span:nth-child(5) {
+    top: 40%;
+    left: 10%;
+}
+
+.stars span:nth-child(6) {
+    top: 85%;
+    left: 65%;
+    animation-delay: 0.7s;
+}
+
+.stars span:nth-child(7) {
+    top: 8%;
+    left: 50%;
+    animation-delay: 1.2s;
+}
+
+.stars span:nth-child(8) {
+    top: 45%;
+    left: 92%;
+    animation-delay: 0.3s;
+}
+
+/* Twinkling animation */
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .planet img,
+    .stars span {
+        animation: none;
+    }
+}
